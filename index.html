@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jopsis немецкий</title>
+  <link rel="icon" href="assets/deutsch.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Архитектурный фон в стиле интерьера Arasaka Tower -->
+  <div class="arasaka-backdrop" aria-hidden="true">
+    <div class="wood-slats wood-slats-left"></div>
+    <div class="wood-slats wood-slats-right"></div>
+    <div class="amber-rail amber-rail-left"></div>
+    <div class="amber-rail amber-rail-right"></div>
+    <div class="atrium-skylight"></div>
+    <div class="crimson-soffit"></div>
+    <div class="floor-grid"></div>
+  </div>
+
+  <!-- Слой для летающих карточек при добавлении в словарь -->
+  <div id="fly-layer" class="fly-layer" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ЗАПУСКАЮЩЕЕ ЛОГО В СТИЛЕ JOPSIS MONITOR -->
+  <div id="startup-splash" class="splash-overlay hidden" role="presentation" title="Нажми, чтобы пропустить">
+    <div id="splash-window" class="splash-window">
+      <div class="splash-grid-bg"></div>
+      <div class="splash-edge-left"></div>
+      <div class="splash-edge-right"></div>
+      <div class="splash-edge-top"></div>
+      <div class="splash-edge-bottom"></div>
+      <div class="splash-scanlines"></div>
+      <div class="splash-top-line"></div>
+      <div class="splash-bottom-line"></div>
+
+      <div class="splash-hex splash-hex-left" aria-hidden="true">
+        0x7F<br>DEU<br>2077<br>CORE<br>INIT<br>A0→A2<br>LEX<br>AI
+      </div>
+      <div class="splash-hex splash-hex-right" aria-hidden="true">
+        NET<br>SYNC<br>VOICE<br>OCR<br>GRAM<br>TIME<br>0xFF
+      </div>
+
+      <div class="splash-inner">
+        <div class="splash-hud-top">
+          <div class="splash-hud-badges">
+            <span class="splash-badge splash-badge-cyan">JOPSIS // НЕМЕЦКИЙ</span>
+            <span class="splash-badge splash-badge-green">AKADEMIE: ONLINE</span>
+          </div>
+          <span class="splash-build-tag">BUILD 2077.1 // LOCAL NODE</span>
+        </div>
+
+        <div class="splash-center">
+          <div class="splash-logo-stack">
+            <span class="splash-word splash-word-red"><span class="splash-jopsis">Jopsis</span> <span class="splash-nem">немецкий</span></span>
+            <span class="splash-word splash-word-cyan"><span class="splash-jopsis">Jopsis</span> <span class="splash-nem">немецкий</span></span>
+            <span class="splash-word splash-word-main"><span class="splash-jopsis">Jopsis</span> <span class="splash-nem">немецкий</span></span>
+          </div>
+          <div class="splash-subplate">
+            <span class="splash-bar-red"></span>
+            <span class="splash-subtitle">КУРС НЕМЕЦКОГО · СЛОВАРЬ · ИИ-РАЗБОР ДЗ</span>
+            <span class="splash-bar-green"></span>
+          </div>
+        </div>
+
+        <div class="splash-footer">
+          <div class="splash-status-row">
+            <span id="splash-status-text" class="splash-status-text">&gt; ЗАГРУЗКА ПРОФИЛЯ: JOPSIS НЕМЕЦКИЙ...</span>
+            <span id="splash-percent-text" class="splash-percent-text">0%</span>
+          </div>
+          <div class="splash-progress-frame">
+            <div id="splash-progress-fill" class="splash-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ КОРПОРАЦИИ -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="crest-wrap" title="Jopsis немецкий">
+          <svg class="arasaka-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="23" stroke="rgba(229,169,76,0.45)" stroke-width="1" />
+            <!-- Стилизованный корпоративный трилистник (kamon) -->
+            <circle cx="32" cy="20" r="6.2" fill="currentColor" />
+            <circle cx="21.5" cy="38" r="6.2" fill="currentColor" />
+            <circle cx="42.5" cy="38" r="6.2" fill="currentColor" />
+            <path d="M32 26V33M32 33L25.5 36.5M32 33L38.5 36.5" stroke="#0B0C0F" stroke-width="2.6" stroke-linecap="round" />
+            <rect x="30.2" y="45" width="3.6" height="9" fill="#DF1B28" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-kicker">JOPSIS // DEUTSCH SYSTEM</div>
+          <h1 class="brand-title">Jopsis <span class="gold-accent">немецкий</span></h1>
+        </div>
+      </div>
+
+      <!-- 3 ГЛАВНЫЕ ВКЛАДКИ -->
+      <nav class="main-nav" role="tablist" aria-label="Основные разделы">
+        <button class="nav-tab active" data-tab="learn" role="tab" aria-selected="true">
+          <span class="tab-code">01</span>
+          <span class="tab-label">ОБУЧЕНИЕ</span>
+          <span class="tab-sub">Чтение · Письмо · Грамматика</span>
+        </button>
+
+        <button class="nav-tab" id="dict-tab-btn" data-tab="dict" role="tab" aria-selected="false">
+          <span class="tab-code">02</span>
+          <span class="tab-label">СЛОВАРЬ</span>
+          <span class="tab-sub">Lexikon</span>
+          <span id="dict-count-badge" class="tab-badge">0</span>
+        </button>
+
+        <button class="nav-tab" data-tab="homework" role="tab" aria-selected="false">
+          <span class="tab-code">03</span>
+          <span class="tab-label">РАЗБОР ДЗ (ИИ)</span>
+          <span class="tab-sub">Фото-сканер · Наставник</span>
+        </button>
+      </nav>
+
+      <!-- СТАТУС ПРОГРЕССА И НАСТРОЙКИ -->
+      <div class="top-controls">
+        <div class="clearance-meter" title="Общий прогресс курса">
+          <div class="clearance-row">
+            <span class="clearance-label">ПРОГРЕСС КУРСА</span>
+            <span id="global-progress-pct" class="clearance-val">0%</span>
+          </div>
+          <div class="clearance-bar">
+            <div id="global-progress-fill" class="clearance-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="mini-toggles">
+          <button id="fullscreen-btn" class="ctrl-chip" title="Во весь экран (F11)">⛶ Экран</button>
+          <button id="settings-open-btn" class="ctrl-chip active" title="Настройки и выбор темы">⚙ Настройки</button>
+          <button id="close-app-btn" class="ctrl-chip ctrl-chip-close" title="Закрыть приложение">✕</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ОСНОВНОЕ РАБОЧЕЕ ПРОСТРАНСТВО -->
+    <div id="update-banner" class="update-banner hidden" role="status">
+      <div class="update-banner-text">
+        <span id="update-banner-badge" class="update-badge">ОБНОВЛЕНИЕ</span>
+        <div>
+          <div id="update-banner-title" class="update-banner-title">Доступна новая версия курса</div>
+          <div id="update-banner-sub" class="update-banner-sub"></div>
+        </div>
+      </div>
+      <div class="update-banner-actions">
+        <button id="update-banner-primary" type="button" class="btn-crimson">Обновить сейчас</button>
+        <button id="update-banner-dismiss" type="button" class="btn-ghost-sm">Позже</button>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <!-- ==================== ВКЛАДКА 1: ОБУЧЕНИЕ ==================== -->
+      <section id="tab-learn" class="tab-panel active">
+        <div class="learn-layout">
+          <!-- ЛЕВАЯ ПАНЕЛЬ: ГЛАВЫ И ПРОГРЕСС -->
+          <aside class="chapter-sidebar">
+            <div class="sidebar-header">
+              <div>
+                <div class="panel-kicker">МОДУЛЬНЫЙ КУРС // A0 → A1</div>
+                <h2 class="panel-title">Главы обучения</h2>
+              </div>
+              <span id="chapter-count-pill" class="bonsai-pill" title="Пропущенные главы можно открыть в любой момент">15 ГЛАВ</span>
+            </div>
+
+            <div id="chapter-list" class="chapter-list"></div>
+
+            <div class="sidebar-footer-note">
+              <div class="gold-dot"></div>
+              <p>Кликай на любое немецкое слово в уроках — оно с анимацией улетит в <strong>Словарь</strong>. Если тема уже знакома, нажми <strong>Пропустить главу</strong>.</p>
+            </div>
+          </aside>
+
+          <!-- ПРАВАЯ ЧАСТЬ: ВЫБРАННАЯ ГЛАВА -->
+          <div class="chapter-stage">
+            <!-- Шапка главы + кнопка Skip + 4 подвкладки внутри главы -->
+            <div class="chapter-hero">
+              <div class="chapter-hero-top">
+                <div>
+                  <div id="ch-meta-kicker" class="panel-kicker">KAPITEL 01 // A0</div>
+                  <h2 id="ch-hero-title" class="chapter-hero-title">База чтения и алфавит</h2>
+                  <p id="ch-hero-sub" class="chapter-hero-sub"></p>
+                  <div id="ch-source-note" class="source-tag"></div>
+                </div>
+                <div class="chapter-hero-actions">
+                  <div class="ch-progress-box">
+                    <span class="ch-progress-label">ПРОГРЕСС ГЛАВЫ</span>
+                    <span id="ch-progress-num" class="ch-progress-num">0%</span>
+                    <div class="ch-progress-track">
+                      <div id="ch-progress-fill" class="ch-progress-fill" style="width: 0%"></div>
+                    </div>
+                  </div>
+                  <button id="skip-chapter-btn" class="btn-skip">
+                    Пропустить главу (Skip)
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3 ПОДТЕМЫ В ОДНОЙ ВКЛАДКЕ (+ СНАЧАЛА ТЕОРИЯ) -->
+              <div class="subtopic-bar" role="tablist">
+                <button class="subtopic-btn active" data-subtopic="theory">
+                  <span class="sub-badge">00</span>
+                  <span>Сначала: Теория</span>
+                </button>
+                <button class="subtopic-btn" data-subtopic="reading">
+                  <span class="sub-badge">01</span>
+                  <span>Чтение <small>(Lesen)</small></span>
+                  <span id="sub-check-reading" class="sub-dot"></span>
+                </button>
+                <button class="subtopic-btn" data-subtopic="writing">
+                  <span class="sub-badge">02</span>
+                  <span>Писание <small>(Schreiben)</small></span>
+                  <span id="sub-check-writing" class="sub-dot"></span>
+                </button>
+                <button class="subtopic-btn" data-subtopic="grammar">
+                  <span class="sub-badge">03</span>
+                  <span>Грамматика <small>(Grammatik)</small></span>
+                  <span id="sub-check-grammar" class="sub-dot"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Контент подтемы -->
+            <div id="subtopic-content" class="subtopic-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ВКЛАДКА 2: СЛОВАРЬ ==================== -->
+      <section id="tab-dict" class="tab-panel">
+        <div class="dict-layout">
+          <div class="dict-header-card">
+            <div>
+              <div class="panel-kicker">ARASAKA LEXIKON // МОЙ СЛОВАРЬ</div>
+              <h2 class="panel-title">Личный словарь по шаблону</h2>
+              <p class="muted-text">Формат записи: <code class="inline-code">Слово - [Транскрипция] - перевод на ру / укр</code>. Нажимай на любые немецкие слова в уроках или добавляй свои вручную.</p>
+            </div>
+            <div class="dict-controls-right">
+              <div class="segmented-group" title="Формат транскрипции">
+                <button class="seg-btn active" data-phonetic="both">Кириллица + IPA</button>
+                <button class="seg-btn" data-phonetic="ru">Только [рус]</button>
+                <button class="seg-btn" data-phonetic="ipa">Только [IPA]</button>
+              </div>
+              <button id="flashcard-open-btn" class="btn-gold">🎮 Карточки (Wort-Karten)</button>
+            </div>
+          </div>
+
+          <!-- Быстрое добавление своего слова + Поиск -->
+          <div class="dict-toolbar">
+            <div class="search-box">
+              <input id="dict-search-input" type="text" placeholder="Поиск по слову, транскрипции или переводу..." />
+            </div>
+            <form id="add-word-form" class="add-word-form">
+              <input id="new-word-de" type="text" placeholder="Слово (напр. der Kaffee)" required />
+              <input id="new-word-tr" type="text" placeholder="Транскр. (авто если пусто)" />
+              <input id="new-word-ru" type="text" placeholder="Перевод RU" required />
+              <input id="new-word-uk" type="text" placeholder="Перевод УКР (необяз.)" />
+              <button type="submit" class="btn-crimson">+ Добавить</button>
+            </form>
+          </div>
+
+          <!-- Быстрая панель кликабельных слов из базы A1 -->
+          <div class="quick-bank-card">
+            <div class="quick-bank-head">
+              <span class="panel-kicker">БЫСТРОЕ ПОПОЛНЕНИЕ // БАЗОВЫЕ СЛОВА A1 (КЛИКНИ ЧТОБЫ ДОБАВИТЬ С АНИМАЦИЕЙ)</span>
+              <button id="toggle-bank-btn" class="btn-ghost-sm">Свернуть / Показать</button>
+            </div>
+            <div id="quick-word-bank" class="quick-word-bank"></div>
+          </div>
+
+          <!-- Список сохранённых слов -->
+          <div id="dict-list" class="dict-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ВКЛАДКА 3: РАЗБОР ДЗ (ИИ) ==================== -->
+      <section id="tab-homework" class="tab-panel">
+        <div class="hw-layout">
+          <!-- ЛЕВАЯ КОЛОНКА: ЗАГРУЗКА ФОТО + НАСТРОЙКИ ИИ -->
+          <div class="hw-left-col">
+            <div class="hw-card">
+              <div class="panel-kicker">OPTIK-SCANNER // ЗАГРУЗКА ЗАДАНИЯ</div>
+              <h2 class="panel-title">Фото домашнего задания</h2>
+
+              <div id="hw-dropzone" class="hw-dropzone" tabindex="0">
+                <input id="hw-file-input" type="file" accept="image/*" hidden />
+                <div id="hw-drop-empty" class="hw-drop-empty">
+                  <div class="scan-reticle"></div>
+                  <p class="drop-title">Перетащи фото сюда или нажми</p>
+                  <p class="drop-sub">Также можно нажать <strong>Ctrl + V</strong> и вставить скриншот прямо из буфера</p>
+                </div>
+                <div id="hw-preview-wrap" class="hw-preview-wrap hidden">
+                  <img id="hw-preview-img" alt="Предпросмотр домашнего задания" />
+                  <div id="hw-scan-laser" class="scan-laser hidden"></div>
+                  <button id="hw-clear-img-btn" class="btn-ghost-sm hw-clear-btn" type="button">Заменить фото</button>
+                </div>
+              </div>
+
+              <div class="hw-note-row">
+                <label class="field-label" for="hw-user-note">Комментарий или что ты уже написал в тетради (необязательно):</label>
+                <textarea id="hw-user-note" rows="2" placeholder="Например: не понял задание 17, или я написал 'halb zehn' для 10:30 — проверь!"></textarea>
+              </div>
+
+              <div class="hw-action-row">
+                <button id="hw-analyze-btn" class="btn-crimson btn-lg">Разобрать задание</button>
+              </div>
+            </div>
+
+            <!-- Встроенные реальные образцы (для оффлайн теста и быстрого примера) -->
+            <div class="hw-card">
+              <div class="panel-kicker">ОФФЛАЙН-ПРИМЕРЫ // МОЖНО ПРОТЕСТИРОВАТЬ БЕЗ ИИ</div>
+              <div id="hw-samples-list" class="hw-samples-list"></div>
+            </div>
+
+            <!-- Настройка подключения ИИ -->
+            <div class="hw-card">
+              <div class="hw-ai-head">
+                <div>
+                  <div class="panel-kicker">AI ENGINE // ПОДКЛЮЧЕНИЕ МОДЕЛИ</div>
+                  <h3 class="panel-subtitle">Режим анализа фото</h3>
+                </div>
+                <span id="ai-status-pill" class="ai-status-pill offline">ПРОВЕРКА...</span>
+              </div>
+
+              <div class="ai-mode-grid">
+                <label class="field-label">Источник ИИ:</label>
+                <select id="ai-provider-select" class="arasaka-select">
+                  <option value="ollama">Локальный ИИ: Ollama (localhost:11434)</option>
+                  <option value="lmstudio">Локальный ИИ: LM Studio (localhost:1234)</option>
+                  <option value="gemini">Облако: Google Gemini API (по ключу)</option>
+                  <option value="openai">Облако: OpenAI / OpenRouter API</option>
+                  <option value="offline">Встроенный оффлайн-разбор (без нейросети)</option>
+                </select>
+
+                <div id="ai-endpoint-group" class="ai-field-group">
+                  <label class="field-label" for="ai-model-input">Модель (для RTX 3070 8GB: <code>qwen3-vl:4b</code> / <code>qwen2.5-vl:3b</code>):</label>
+                  <div class="inline-input-row">
+                    <input id="ai-model-input" type="text" value="qwen3-vl:4b" />
+                    <button id="ai-probe-btn" class="btn-gold-sm" type="button">Проверить</button>
+                  </div>
+                </div>
+
+                <div id="ai-key-group" class="ai-field-group hidden">
+                  <label class="field-label" for="ai-key-input">API-ключ (хранится только локально у тебя на ПК):</label>
+                  <input id="ai-key-input" type="password" placeholder="Вставь ключ API..." />
+                </div>
+              </div>
+
+              <div id="ai-detected-models" class="ai-detected-models"></div>
+            </div>
+          </div>
+
+          <!-- ПРАВАЯ КОЛОНКА: ИИ-НАСТАВНИК, ПОДСКАЗКИ И "ПОКАЖИ КАК НАДО БЫЛО" -->
+          <div class="hw-right-col">
+            <div class="hw-tutor-panel">
+              <div class="hw-tutor-header">
+                <div>
+                  <div class="panel-kicker">ARASAKA SENSEI // ПОШАГОВЫЙ РАЗБОР</div>
+                  <h2 class="panel-title">Наставник по домашним заданиям</h2>
+                </div>
+                <div class="hw-tutor-buttons">
+                  <button id="hw-hint-btn" class="btn-gold" disabled>Ещё подсказка</button>
+                  <button id="hw-reveal-btn" class="btn-reveal" disabled>Покажи как надо было</button>
+                </div>
+              </div>
+
+              <div id="hw-chat-log" class="hw-chat-log">
+                <div class="tutor-msg system">
+                  <div class="msg-badge">ARASAKA SENSEI // ГОТОВ</div>
+                  <p>Загрузи фото своей домашней работы слева (или выбери один из готовых листов внизу слева для проверки прямо сейчас).</p>
+                  <p>Как я работаю:</p>
+                  <ul>
+                    <li><strong>1. Объясняю задание:</strong> переведу условие и покажу, <em>почему</em> работает правило.</li>
+                    <li><strong>2. Даю подсказку:</strong> не выдаю готовый ответ сразу, чтобы ты попробовал сам.</li>
+                    <li><strong>3. Если застрял:</strong> жми красную кнопку <strong>«Покажи как надо было»</strong> — покажу полный эталон и разбор ошибок!</li>
+                  </ul>
+                </div>
+              </div>
+
+              <form id="hw-reply-form" class="hw-reply-form">
+                <input id="hw-reply-input" type="text" placeholder="Напиши свой вариант ответа или вопрос наставнику..." disabled />
+                <button id="hw-reply-send" type="submit" class="btn-gold" disabled>Отправить</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ТРЕНИРОВКИ КАРТОЧЕК (WORT-KARTEN) -->
+  <div id="flashcard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-wk">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">WORT-KARTEN // ИНТЕРАКТИВНЫЙ ТРЕНАЖЁР</div>
+          <h3>Карточки и запоминание слов</h3>
+        </div>
+        <button id="flashcard-close-btn" class="btn-ghost-sm">Закрыть ✕</button>
+      </div>
+
+      <div class="wk-toolbar">
+        <div class="wk-mode-tabs" role="tablist">
+          <button type="button" class="wk-mode-btn active" data-wk-mode="learn">🎯 Выбор (1 из 4)</button>
+          <button type="button" class="wk-mode-btn" data-wk-mode="type">⌨ Письмо</button>
+          <button type="button" class="wk-mode-btn" data-wk-mode="cards">🃏 Карточки 3D</button>
+        </div>
+
+        <div class="wk-controls">
+          <select id="wk-deck-select" class="arasaka-select wk-deck-select" title="Выбор колоды"></select>
+          <button type="button" id="wk-dir-btn" class="s-pill" title="Направление перевода">DE → RU</button>
+          <button type="button" id="wk-autoaudio-btn" class="s-pill active" title="Автоматически произносить немецкое слово">🔊 Авто</button>
+          <button type="button" id="wk-shuffle-btn" class="s-pill" title="Перемешать колоду">🔀</button>
+        </div>
+      </div>
+
+      <div class="wk-stats-bar">
+        <div class="wk-stat-item">
+          <span class="wk-stat-label">КОЛОДА:</span>
+          <span id="wk-deck-progress-text" class="wk-stat-val">0 / 0 выучено</span>
+        </div>
+        <div class="wk-stat-item">
+          <span class="wk-stat-label">СЕРИЯ:</span>
+          <span id="wk-streak-val" class="wk-stat-val">0</span>
+        </div>
+        <div class="wk-stat-item">
+          <span class="wk-stat-label">В ОЧЕРЕДИ:</span>
+          <span id="wk-queue-left" class="wk-stat-val">0</span>
+        </div>
+      </div>
+
+      <div id="flashcard-stage" class="flashcard-stage"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК И ВЫБОРА ТЕМЫ -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">ИНТЕРФЕЙС И ПАРАМЕТРЫ</div>
+          <h3>Настройки приложения</h3>
+        </div>
+        <button id="settings-close-btn" class="btn-ghost-sm">Закрыть ✕</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-label">Шаблон оформления (Тема)</div>
+        <div class="theme-picker-grid">
+          <button type="button" class="theme-card" data-theme-choice="classic">
+            <div class="theme-preview theme-preview-classic">
+              <span class="tp-bar"></span>
+              <span class="tp-card"></span>
+              <span class="tp-accent"></span>
+            </div>
+            <div class="theme-card-title">Шаблон 1 · Арасака Классик</div>
+            <div class="theme-card-desc">Оригинальный строгий киберпанк-интерьер: деревянные рейки, скошенные углы и яркий красный контраст.</div>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-choice="calm">
+            <div class="theme-preview theme-preview-calm">
+              <span class="tp-bar"></span>
+              <span class="tp-card"></span>
+              <span class="tp-accent"></span>
+            </div>
+            <div class="theme-card-title">Шаблон 2 · Спокойный Дзен</div>
+            <div class="theme-card-desc">Спокойная палитра, мягкие округлённые углы, больше воздуха и минимум отвлекающих деталей.</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-grid-2">
+        <div class="settings-section">
+          <div class="settings-label">Язык перевода в словаре</div>
+          <div class="settings-pills">
+            <button type="button" class="s-pill" data-lang-choice="both">RU / УКР</button>
+            <button type="button" class="s-pill" data-lang-choice="ru">Только RU</button>
+            <button type="button" class="s-pill" data-lang-choice="uk">Только УКР</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">Транскрипция слов</div>
+          <div class="settings-pills">
+            <button type="button" class="s-pill" data-phonetic-choice="both">Кир. + IPA</button>
+            <button type="button" class="s-pill" data-phonetic-choice="ru">Только [рус]</button>
+            <button type="button" class="s-pill" data-phonetic-choice="ipa">Только [IPA]</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-grid-2">
+        <div class="settings-section">
+          <div class="settings-label">Скорость немецкой озвучки</div>
+          <div class="settings-pills">
+            <button type="button" class="s-pill" data-rate-choice="0.75">0.75× Медленно</button>
+            <button type="button" class="s-pill" data-rate-choice="0.88">0.88× Обычная</button>
+            <button type="button" class="s-pill" data-rate-choice="1">1.0× Быстро</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">Звук, экран и заставка</div>
+          <div class="settings-pills">
+            <button type="button" id="settings-sfx-btn" class="s-pill">Звуки SFX: ВКЛ</button>
+            <button type="button" id="settings-fullscreen-btn" class="s-pill">⛶ Во весь экран</button>
+            <button type="button" id="settings-splash-btn" class="s-pill">Заставка: ВКЛ</button>
+            <button type="button" id="settings-replay-splash-btn" class="s-pill">▶ Повторить лого</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section update-settings-box">
+        <div class="update-settings-head">
+          <div class="settings-label" style="margin:0">Обновления и новые главы (для подруги)</div>
+          <span id="settings-version-pill" class="bonsai-pill">v1.5.0</span>
+        </div>
+        <p class="muted-text" style="margin-bottom:8px">Укажи ссылку на <code>manifest.json</code> (например, GitHub Raw) — при входе программа сама проверит изменения и предложит обновиться, сохранив весь прогресс и словарь. Либо установи готовый ZIP-пакет вручную.</p>
+        <div class="inline-input-row">
+          <input id="update-url-input" type="text" placeholder="https://raw.githubusercontent.com/user/repo/main/manifest.json" />
+          <button type="button" id="update-save-url-btn" class="btn-gold-sm">Сохранить</button>
+          <button type="button" id="update-check-btn" class="btn-gold-sm">Проверить</button>
+        </div>
+        <div class="update-manual-row">
+          <input id="update-zip-input" type="file" accept=".zip" hidden />
+          <button type="button" id="update-zip-btn" class="btn-ghost-sm">📦 Установить из ZIP-файла</button>
+          <span id="update-status-msg" class="muted-text"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/vocabulary.js"></script>
+  <script src="data/chapters.js"></script>
+  <script src="data/homework_samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

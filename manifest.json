@@ -1,0 +1,121 @@
+﻿{
+    "version":  "1.5.0",
+    "updatedAt":  "2026-12-24T21:08:36",
+    "changelog":  "Jopsis немецкий: 18 глав, заставка, 2 темы, полный экран, автообновление и карточки Wort-Karten.",
+    "zipUrl":  "",
+    "chapters":  [
+                     {
+                         "id":  "ch1",
+                         "num":  "01",
+                         "title":  "База чтения и алфавит"
+                     },
+                     {
+                         "id":  "ch2",
+                         "num":  "02",
+                         "title":  "Приветствия, знакомство и sein"
+                     },
+                     {
+                         "id":  "ch3",
+                         "num":  "03",
+                         "title":  "Существительные и артикли"
+                     },
+                     {
+                         "id":  "ch4",
+                         "num":  "04",
+                         "title":  "Числа и время (Uhrzeiten)"
+                     },
+                     {
+                         "id":  "ch5",
+                         "num":  "05",
+                         "title":  "Глаголы, haben и вопросы"
+                     },
+                     {
+                         "id":  "ch6",
+                         "num":  "06",
+                         "title":  "Еда, кафе и покупки"
+                     },
+                     {
+                         "id":  "ch7",
+                         "num":  "07",
+                         "title":  "Местоимения и спряжение Präsens"
+                     },
+                     {
+                         "id":  "ch8",
+                         "num":  "08",
+                         "title":  "Определённый/неопределённый артикль и Мн. число"
+                     },
+                     {
+                         "id":  "ch9",
+                         "num":  "09",
+                         "title":  "Смена гласной в глаголах (Vokalwechsel) и wissen"
+                     },
+                     {
+                         "id":  "ch10",
+                         "num":  "10",
+                         "title":  "Модальные глаголы: können, sollen, möchten"
+                     },
+                     {
+                         "id":  "ch11",
+                         "num":  "11",
+                         "title":  "Вопросительные слова (Wer? Wie? Wo?)"
+                     },
+                     {
+                         "id":  "ch12",
+                         "num":  "12",
+                         "title":  "Отрицание: nicht или kein / keine / keinen?"
+                     },
+                     {
+                         "id":  "ch13",
+                         "num":  "13",
+                         "title":  "Чьё это? (mein, dein, sein, ihr) и Еда на кухне"
+                     },
+                     {
+                         "id":  "ch14",
+                         "num":  "14",
+                         "title":  "Дательный падеж с предлогом mit (Dativ)"
+                     },
+                     {
+                         "id":  "ch15",
+                         "num":  "15",
+                         "title":  "Скороговорки и стихи Elfchen (Тренировка чтения)"
+                     },
+                     {
+                         "id":  "ch16",
+                         "num":  "16",
+                         "title":  "Магазины и где что купить"
+                     },
+                     {
+                         "id":  "ch17",
+                         "num":  "17",
+                         "title":  "Противоположности — Антонимы (Gegensätze)"
+                     },
+                     {
+                         "id":  "ch18",
+                         "num":  "18",
+                         "title":  "Распорядок дня, время суток и предлоги времени"
+                     }
+                 ],
+    "files":  [
+                  "index.html",
+                  "styles.css",
+                  "app.js",
+                  "server.ps1",
+                  "launch.ps1",
+                  "Start-ArasakaDeutsch.bat",
+                  "manifest.json",
+                  "data/chapters.js",
+                  "data/homework_samples.js",
+                  "data/vocabulary.js",
+                  "assets/deutsch.ico",
+                  "assets/fonts/Cyberpunks Italic.ttf",
+                  "assets/fonts/Cyberpunks.ttf",
+                  "assets/fonts/Exo2-Bold.ttf",
+                  "assets/fonts/Exo2-Medium.ttf",
+                  "assets/fonts/Exo2-Regular.ttf",
+                  "assets/fonts/Exo2-SemiBold.ttf",
+                  "assets/fonts/Rajdhani-Bold.ttf",
+                  "assets/fonts/Rajdhani-Medium.ttf",
+                  "assets/fonts/Rajdhani-SemiBold.ttf",
+                  "assets/fonts/ShareTechMono-Regular.ttf"
+              ]
+}
